@@ -21,7 +21,7 @@ include_directories(AFTER
 # - не допускаем никаких предупреждений
 # - используем строгое следование стандарту
 # - все предупреждения считаем ошибками
-if (WIN32)
+if (MSVC)
 add_compile_options(/W4 /permissive- /WX)
 else()
 add_compile_options(-Wall -Wextra -Wpedantic -Werror)
@@ -30,3 +30,4 @@ endif()
 # Подпроекты
 add_subdirectory(client_server)
 add_subdirectory(serialization)
+add_subdirectory(support_requests)
