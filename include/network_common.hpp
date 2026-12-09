@@ -17,10 +17,16 @@
 #define _WINSOCK_DEPRECATED_NO_WARNINGS
 #include <winsock2.h>
 #include <ws2tcpip.h>
+// MinGW игнорирует прагму, библиотеку добавляет CMake
+#if !defined(__MINGW32__) && !defined(__MINGW64__)
 #pragma comment(lib, "ws2_32.lib")
+#endif
 
 // Определяем нужные типы
+// MinGW объявляет собственный ssize_t в corecrt.h, поэтому не переопределяем его
+#if !(defined(__MINGW32__) || defined(__MINGW64__))
 using ssize_t = int;     // В Windows этого типа нет
+#endif
 using socket_t = SOCKET; // В Windows тип сокета это обычный дескриптор, но размером с указатель
 using netsize_t = int;   // В Windows функции send и receive принимают тип int 
 
