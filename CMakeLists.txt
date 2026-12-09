@@ -27,6 +27,8 @@ else()
 add_compile_options(-Wall -Wextra -Wpedantic -Werror)
 endif()
 
-# Подпроекты
+# Подпроекты, обрабатываемые CMake:
+# - простое взаимодействие "один клиент - сервер"
 add_subdirectory(client_server)
+add_subdirectory(oop_sockets)
 add_subdirectory(rps_game)
